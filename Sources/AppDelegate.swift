@@ -74,34 +74,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func buildMenu() {
         let menu = NSMenu()
 
+        // Plain text status — no circles, no custom color
         let statusTitle = isConnected
-            ? "● \(activeConfig?.name ?? "VPN") — Connected"
-            : "○ Disconnected"
+            ? "\(activeConfig?.name ?? "VPN")"
+            : "Disconnected"
         let statusMenuItem = NSMenuItem(title: statusTitle, action: nil, keyEquivalent: "")
         statusMenuItem.isEnabled = false
         menu.addItem(statusMenuItem)
 
         if isConnected, let server = activeConfig?.server {
+            // Plain server label, no color overrides
             let serverItem = NSMenuItem(title: server, action: nil, keyEquivalent: "")
             serverItem.isEnabled = false
-            let attrs: [NSAttributedString.Key: Any] = [
-                .foregroundColor: NSColor.secondaryLabelColor,
-                .font: NSFont.systemFont(ofSize: 11)
-            ]
-            serverItem.attributedTitle = NSAttributedString(string: server, attributes: attrs)
             menu.addItem(serverItem)
         }
 
         menu.addItem(.separator())
-
-        let headerAttrs: [NSAttributedString.Key: Any] = [
-            .foregroundColor: NSColor.tertiaryLabelColor,
-            .font: NSFont.systemFont(ofSize: 10)
-        ]
-        let configsHeader = NSMenuItem(title: "CONFIGS", action: nil, keyEquivalent: "")
-        configsHeader.isEnabled = false
-        configsHeader.attributedTitle = NSAttributedString(string: "CONFIGS", attributes: headerAttrs)
-        menu.addItem(configsHeader)
 
         if configs.isEmpty {
             let empty = NSMenuItem(title: "No configs in ~/.config/hysteria", action: nil, keyEquivalent: "")
