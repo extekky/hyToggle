@@ -63,15 +63,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func updateIcon(connected: Bool) {
-        if let button = statusItem?.button {
-            let symbolConfig = NSImage.SymbolConfiguration(pointSize: 16, weight: .medium)
-            let symbolName = connected ? "shield.fill" : "shield.slash"
-            guard let icon = NSImage(systemSymbolName: symbolName, accessibilityDescription: "VPN")?
-                .withSymbolConfiguration(symbolConfig) else { return }
-            icon.isTemplate = true
-            button.image = icon
-            button.contentTintColor = connected ? .systemGreen : .labelColor
-        }
+        guard let button = statusItem?.button else { return }
+        let iconName = connected ? "Smiley" : "Sad"
+        let image = NSImage(contentsOfFile: Bundle.main.resourcePath! + "/\(iconName).icns")
+        image?.size = NSSize(width: 21, height: 21)
+        image?.isTemplate = false
+        button.image = image
     }
 
     func buildMenu() {
